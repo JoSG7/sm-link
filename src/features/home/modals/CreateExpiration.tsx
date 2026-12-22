@@ -1,7 +1,7 @@
 "use client"
 
 import { IconAlarmPlus, IconCalendarPlus, IconCheck, IconClockHour3, IconLoader } from "@tabler/icons-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { motion } from "framer-motion"
 import { SubmitEvent, useState } from "react"
 import { toast } from "sonner"
 import ModalLayout from "@/components/modals/ModalLayout"
@@ -58,21 +58,15 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
 
   return (
-    <ModalLayout>
-      <AnimatePresence>
-        {
-          isOpen && (
-            <motion.section className={`fixed inset-0 z-30 bg-black/80 backdrop-blur-sm flex items-center justify-center ${submiting && "pointer-events-none"}`}
-              translate="no"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => {
-                setExpirationDate("")
-                setExpirationHour("")
-                onClose()
-              }}>
-
+    <ModalLayout
+      isOpen={isOpen}
+      onClose={() => {
+        setExpirationDate("")
+        setExpirationHour("")
+        onClose()
+      }}
+      disabled={submiting}
+    >
               <motion.form className="group relative isolate w-[90vw] p-5 bg-neutral-950 rounded-xl border border-neutral-800 max-w-140 overflow-hidden
               sm:w-[70vw] lg:w-[50vw]"
                 initial={{ scale: 0.8, opacity: 0 }}
@@ -143,10 +137,6 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
                   </button>
                 </div>
               </motion.form>
-            </motion.section>
-          )
-        }
-      </AnimatePresence>
     </ModalLayout>
   )
 }
