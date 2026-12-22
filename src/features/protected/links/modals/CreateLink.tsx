@@ -8,6 +8,7 @@ import { IconCalendar, IconCheck, IconEditCircle, IconLoader, IconLock, IconPape
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { LinkServices } from "@/services/link.service"
+import { getExpirationDateRange } from "@/utils/expiration-date"
 
 
 interface CreateSmLinkModalProps {
@@ -24,6 +25,7 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
   const [password, setPassword] = useState("")
   const [expirationDate, setExpirationDate] = useState("")
   const router = useRouter()
+  const expirationDateRange = getExpirationDateRange()
 
   const handleCreate = async (e: SubmitEvent) => {
 
@@ -189,8 +191,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                         <input
                           className="grow bg-transparent p-2.5 outline-none"
                           type="date"
-                          min={new Date().toISOString().split("T")[0]}
-                          max="2026-12-31"
+                          min={expirationDateRange.min}
+                          max={expirationDateRange.max}
                           value={expirationDate}
                           onChange={(e) => setExpirationDate(e.currentTarget.value)} />
                       </article>

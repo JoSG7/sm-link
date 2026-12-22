@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { LinkServices } from "@/services/link.service";
 import { useRouter } from "next/navigation";
+import { getExpirationDateRange } from "@/utils/expiration-date";
 
 
 interface UpdateExpirationModalProps {
@@ -26,6 +27,7 @@ export function UpdateExpirationModal({ isOpen, short, date, onClose }: UpdateEx
 
   const router = useRouter()
   const actually = date
+  const expirationDateRange = getExpirationDateRange()
 
   const handleUpdate = async (e: SubmitEvent) => {
 
@@ -120,8 +122,8 @@ export function UpdateExpirationModal({ isOpen, short, date, onClose }: UpdateEx
                       <input className="grow bg-transparent p-2.5 outline-none"
                       type="date"
                       required
-                      min={new Date().toISOString().split("T")[0]}
-                      max={"2026-12-31"}
+                      min={expirationDateRange.min}
+                      max={expirationDateRange.max}
                       value={expirationDate}
                       onChange={(e) => setExpirationDate(e.currentTarget.value)} />
                   </article>

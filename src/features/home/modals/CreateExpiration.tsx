@@ -8,6 +8,7 @@ import ModalLayout from "@/components/modals/ModalLayout"
 import { useDispatch } from "react-redux"
 import { recordChange } from "@/store/link-changes-slice"
 import { LinkServices } from "@/services/link.service"
+import { getExpirationDateRange } from "@/utils/expiration-date"
 
 interface CreateExpirationModalProps {
   isOpen: boolean
@@ -21,6 +22,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
   const [expirationDate, setExpirationDate] = useState("")
   const [expirationHour, setExpirationHour] = useState("")
   const dispatch = useDispatch()
+  const expirationDateRange = getExpirationDateRange()
 
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault()
@@ -105,8 +107,8 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
                     focus:border-amber-400 grow"
                     type="date"
                     required
-                    min={new Date().toISOString().split("T")[0]}
-                    max="2026-12-31"
+                    min={expirationDateRange.min}
+                    max={expirationDateRange.max}
                     value={expirationDate}
                     onChange={(e) => setExpirationDate(e.currentTarget.value)} />
                 </article>
