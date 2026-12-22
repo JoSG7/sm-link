@@ -1,7 +1,7 @@
 "use client"
 
 
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { IconCheck, IconKey, IconLoader, IconLockCheck, IconLockFilled } from "@tabler/icons-react"
 import { FormEvent, useState } from "react"
 import { toast } from "sonner"
@@ -55,15 +55,20 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreatePasswordMo
 
 
   return (
-    <ModalLayout
-      isOpen={isOpen}
-      onClose={() => {
-        setPassword("")
-        setConfirmPassword("")
-        onClose()
-      }}
-      disabled={submiting}
-    >
+    <ModalLayout>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.section
+            className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm ${submiting ? "pointer-events-none" : ""}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => {
+              setPassword("")
+              setConfirmPassword("")
+              onClose()
+            }}
+          >
             <motion.form
               className="group relative isolate w-[90vw] max-w-150 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:w-[70vw] lg:w-[50vw]"
               initial={{ scale: 0.8, opacity: 0 }}
@@ -133,6 +138,9 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreatePasswordMo
                 </button>
               </div>
             </motion.form>
+          </motion.section>
+        )}
+      </AnimatePresence>
     </ModalLayout>
   )
 }

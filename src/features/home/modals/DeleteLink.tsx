@@ -1,7 +1,7 @@
 "use client"
 
 import { IconAlertHexagon, IconLoader2, IconTrash } from "@tabler/icons-react"
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { SubmitEvent, useState } from "react"
 import { toast } from "sonner"
 import ModalLayout from "@/components/modals/ModalLayout"
@@ -49,30 +49,39 @@ export function DeleteLinkModal({ isOpen, short, onClose }: DeleteLinkModalProps
 
 
   return (
-    <ModalLayout isOpen={isOpen} onClose={onClose} disabled={submiting}>
-              <motion.form className="group relative isolate w-[90vw] p-5 overflow-hidden bg-neutral-950 rounded-xl border border-neutral-800 max-w-96 sm:w-[70vw] lg:w-[50vw]"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                onClick={(e) => e.stopPropagation()}
-                onSubmit={handleDelete}>
+    <ModalLayout>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.section
+            className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm ${submiting ? "pointer-events-none" : ""}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+          >
+            <motion.form className="group relative isolate w-[90vw] p-5 overflow-hidden bg-neutral-950 rounded-xl border border-neutral-800 max-w-96 sm:w-[70vw] lg:w-[50vw]"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              onSubmit={handleDelete}>
 
-                <div className="pointer-events-none absolute -right-12 -top-12 -z-10 size-25 rounded-full bg-linear-to-br from-red-500/15 via-rose-500/10 to-transparent blur-2xl" />
+              <div className="pointer-events-none absolute -right-12 -top-12 -z-10 size-25 rounded-full bg-linear-to-br from-red-500/15 via-rose-500/10 to-transparent blur-2xl" />
 
-                <header className="pb-4 flex items-center gap-4">
-                  <div className="p-2 rounded-lg border border-red-500/30 bg-red-500/20">
-                    <IconAlertHexagon className="size-6 text-red-400" />
-                  </div>
+              <header className="pb-4 flex items-center gap-4">
+                <div className="p-2 rounded-lg border border-red-500/30 bg-red-500/20">
+                  <IconAlertHexagon className="size-6 text-red-400" />
+                </div>
 
-                  <div>
-                    <h1 className="font-medium">Delete link?</h1>
-                    <p className="text-xs text-neutral-400">{short}</p>
-                  </div>
-                </header>
+                <div>
+                  <h1 className="font-medium">Delete link?</h1>
+                  <p className="text-xs text-neutral-400">{short}</p>
+                </div>
+              </header>
 
-                <div className="pt-4 flex justify-start">
-                  <button className="py-2 px-4 flex items-center gap-2 text-sm rounded-lg bg-linear-to-b from-red-500 to-red-600/50
+              <div className="pt-4 flex justify-start">
+                <button className="py-2 px-4 flex items-center gap-2 text-sm rounded-lg bg-linear-to-b from-red-500 to-red-600/50
                   disabled:opacity-30 cursor-pointer"
                   disabled={submiting}>
 
@@ -82,12 +91,15 @@ export function DeleteLinkModal({ isOpen, short, onClose }: DeleteLinkModalProps
                       :
                       <IconTrash className="size-4 " />
                   }
-                    {submiting ? "Deleting..." : "Delete"}
+                  {submiting ? "Deleting..." : "Delete"}
 
-                  </button>
-                </div>
+                </button>
+              </div>
 
-              </motion.form>
+            </motion.form>
+          </motion.section>
+        )}
+      </AnimatePresence>
     </ModalLayout>
   )
 }
