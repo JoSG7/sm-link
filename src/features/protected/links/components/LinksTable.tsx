@@ -91,10 +91,14 @@ export function LinksTable({ links, isAuthenticated, guestLinksCount }: LinksTab
       header: "Short URL",
       cell: ({ row }) => (
         <div className="flex items-center gap-2">
-          <IconCopy
-            className="size-4 cursor-pointer text-neutral-400 hover:text-neutral-100"
+          <button
+            type="button"
+            aria-label={`Copy ${row.getValue("short")} shortened URL`}
+            className="inline-flex items-center justify-center rounded text-neutral-400 hover:text-neutral-100"
             onClick={() => navigator.clipboard.writeText(`sm-link.vercel.app/${row.getValue("short")}`).then(() => toast.success("Copied!"))}
-          />
+          >
+            <IconCopy className="size-4" aria-hidden="true" />
+          </button>
           {row.getValue("short")}
         </div>
       ),
@@ -111,11 +115,13 @@ export function LinksTable({ links, isAuthenticated, guestLinksCount }: LinksTab
       accessorKey: "created_at",
       header: ({ column }) => (
         <button
+          type="button"
           className="flex cursor-pointer uppercase items-center gap-2 hover:text-white"
+          aria-label={`Sort by creation date ${column.getIsSorted() === "asc" ? "descending" : "ascending"}`}
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
           Created At
-          <IconSortDescending className="size-4" />
+          <IconSortDescending className="size-4" aria-hidden="true" />
         </button>
       ),
       cell: ({ row }) => {
@@ -308,17 +314,17 @@ export function LinksTable({ links, isAuthenticated, guestLinksCount }: LinksTab
           {table.getFilteredSelectedRowModel().rows.length} of {table.getFilteredRowModel().rows.length} row(s) selected.
         </div>
         <div className="space-x-2">
-          <button className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.firstPage()} disabled={!table.getCanPreviousPage()} aria-label="First page">
-            <IconChevronsLeft className="size-5" />
+          <button type="button" className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.firstPage()} disabled={!table.getCanPreviousPage()} aria-label="First page">
+            <IconChevronsLeft className="size-5" aria-hidden="true" />
           </button>
-          <button className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} aria-label="Previous page">
-            <IconChevronLeft className="size-5" />
+          <button type="button" className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} aria-label="Previous page">
+            <IconChevronLeft className="size-5" aria-hidden="true" />
           </button>
-          <button className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()} aria-label="Next page">
-            <IconChevronRight className="size-5" />
+          <button type="button" className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()} aria-label="Next page">
+            <IconChevronRight className="size-5" aria-hidden="true" />
           </button>
-          <button className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.lastPage()} disabled={!table.getCanNextPage()} aria-label="Last page">
-            <IconChevronsRight className="size-5" />
+          <button type="button" className="cursor-pointer rounded-lg border-1.5 border-neutral-800 bg-neutral-950 p-2 disabled:cursor-auto disabled:opacity-50" onClick={() => table.lastPage()} disabled={!table.getCanNextPage()} aria-label="Last page">
+            <IconChevronsRight className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>

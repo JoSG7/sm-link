@@ -3,6 +3,7 @@
 import { IconChartBar, IconLayoutDashboard, IconLink } from "@tabler/icons-react"
 import { ReactNode } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Tooltip } from "@radix-ui/react-tooltip"
 import { TooltipContent, TooltipTrigger } from "@/components/shadcn/tooltip"
 import { User } from "@supabase/supabase-js"
@@ -15,6 +16,7 @@ interface SideBarContent {
 }
 
 export function SideBar({ user }: { user: User | null }) {
+  const pathname = usePathname()
 
   const generalContent: SideBarContent[] = [
     {
@@ -48,7 +50,9 @@ export function SideBar({ user }: { user: User | null }) {
               <Tooltip key={i} >
                 <TooltipTrigger asChild>
                   <Link className="p-1.5 cursor-pointer duration-300 hover:text-white"
-                    href={el.route}>
+                    href={el.route}
+                    aria-label={typeof el.title === "string" ? el.title : undefined}
+                    aria-current={pathname === el.route || pathname.startsWith(`${el.route}/`) ? "page" : undefined}>
                     {el.icon}
                   </Link>
                 </TooltipTrigger>

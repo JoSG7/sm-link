@@ -92,7 +92,7 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
 
   return (
 
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Create SmLink" onClose={onClose}>
       <AnimatePresence>
         {
           isOpen && (
@@ -145,6 +145,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                       <input
                         className="grow bg-transparent p-2.5 outline-none"
                         type="url"
+                        aria-label="Original URL"
+                        autoComplete="url"
                         required
                         placeholder="https://example.com/long-url-to-short"
                         onChange={(e) => setOriginal(e.currentTarget.value)} />
@@ -158,6 +160,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                           <input
                             className="grow bg-transparent p-2.5 outline-none"
                             type="text"
+                            aria-label="Custom short link"
+                            autoComplete="off"
                             maxLength={20}
                             placeholder="Maximum 20 characters"
                             onChange={(e) => setShort(e.currentTarget.value.trim().replace(/\s+/g, ""))} />
@@ -181,6 +185,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                         <input
                           className="grow bg-transparent p-2.5 outline-none"
                           type="password"
+                          aria-label="Optional link password"
+                          autoComplete="new-password"
                           placeholder="No spaces"
                           onChange={(e) => setPassword(e.currentTarget.value.replace(/\s+/g, ""))} />
                       </article>
@@ -191,6 +197,7 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                         <input
                           className="grow bg-transparent p-2.5 outline-none"
                           type="date"
+                          aria-label="Optional expiration date"
                           min={expirationDateRange.min}
                           max={expirationDateRange.max}
                           value={expirationDate}

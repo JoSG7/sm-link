@@ -66,7 +66,7 @@ export function UpdateExpirationModal({ isOpen, short, date, onClose }: UpdateEx
 
   return (
 
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Update expiration date" onClose={onClose}>
       <AnimatePresence>
 
         {
@@ -121,6 +121,7 @@ export function UpdateExpirationModal({ isOpen, short, date, onClose }: UpdateEx
 
                       <input className="grow bg-transparent p-2.5 outline-none"
                       type="date"
+                      aria-label="Expiration date"
                       required
                       min={expirationDateRange.min}
                       max={expirationDateRange.max}
@@ -135,6 +136,7 @@ export function UpdateExpirationModal({ isOpen, short, date, onClose }: UpdateEx
 
                         <input className="grow bg-transparent p-2.5 outline-none"
                         type="time"
+                        aria-label="Expiration time"
                         required
                         placeholder="Select an hour"
                         value={expirationHour}

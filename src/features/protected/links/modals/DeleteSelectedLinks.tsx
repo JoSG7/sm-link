@@ -38,7 +38,7 @@ export function DeleteSelectedLinksModal({ isOpen, shorts, onClose, onDeleted }:
   }
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Delete selected links" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section

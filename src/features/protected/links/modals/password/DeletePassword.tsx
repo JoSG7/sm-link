@@ -35,7 +35,7 @@ export function DeletePasswordModal({ isOpen, short, onClose }: DeletePasswordMo
   }
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Remove link password" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section

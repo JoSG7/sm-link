@@ -60,6 +60,7 @@ export function ShorterForm() {
 
         <motion.div
           aria-hidden={!showForm}
+            inert={!showForm}
           animate={{ opacity: showForm ? 1 : 0 }}
           transition={{ duration: 0.35, delay: showForm ? 0.15 : 0 }}>
 
@@ -94,23 +95,27 @@ export function ShorterForm() {
 
           <form className="p-5 sm:p-6"
             onSubmit={handleSubmit}>
-            <label className="mb-3 flex items-center gap-2 text-sm font-medium text-moss-copy">
+            <label htmlFor="original-url" className="mb-3 flex items-center gap-2 text-sm font-medium text-moss-copy">
               Paste a long URL
             </label>
 
             <section className="flex flex-col gap-4 text-sm sm:flex-row lg:text-sm">
               <input className="py-2.5 min-w-0 flex-1 rounded-lg border border-moss-border bg-moss-850/80 px-3 text-moss-copy outline-none placeholder:text-moss-dim transition-colors focus:border-green-400 focus:ring-2 focus:ring-green-400/20 sm:h-12 sm:px-4"
+                id="original-url"
+                name="original"
                 placeholder="https://example.com/long-url"
                 disabled={submiting}
-                autoComplete="off"
+                autoComplete="url"
                 value={original}
                 type="url"
                 required
                 onChange={(e) => setOriginal(e.currentTarget.value.trim())} />
 
               <button className="py-2.5 flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-green-500 to-blue-700 px-5 font-medium text-white disabled:opacity-30 sm:min-w-32 sm:p-0"
-                disabled={submiting}>
-                <IconBolt className="size-5" />
+                type="submit"
+                disabled={submiting}
+                aria-busy={submiting}>
+                <IconBolt className="size-5" aria-hidden="true" />
                 <span>Shorten</span>
               </button>
             </section>

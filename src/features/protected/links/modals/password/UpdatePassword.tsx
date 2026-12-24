@@ -62,7 +62,7 @@ export function UpdatePasswordModal({ isOpen, short, onClose }: UpdatePasswordMo
 
   return (
 
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Update link password" onClose={onClose}>
       <AnimatePresence>
 
         {
@@ -113,6 +113,8 @@ export function UpdatePasswordModal({ isOpen, short, onClose }: UpdatePasswordMo
 
                       <input className="grow bg-transparent p-2.5 outline-none"
                         type="password"
+                        aria-label="Current link password"
+                        autoComplete="current-password"
                         required
                         placeholder="Enter the current password"
                         onChange={(e) => setCurrentPassword(e.currentTarget.value)} />
@@ -125,6 +127,8 @@ export function UpdatePasswordModal({ isOpen, short, onClose }: UpdatePasswordMo
 
                         <input className="grow bg-transparent p-2.5 outline-none"
                           type="password"
+                          aria-label="New link password"
+                          autoComplete="new-password"
                           required
                           placeholder="New password"
                           onChange={(e) => setNewPassword(e.currentTarget.value)} />
@@ -135,6 +139,8 @@ export function UpdatePasswordModal({ isOpen, short, onClose }: UpdatePasswordMo
 
                         <input className="grow bg-transparent p-2.5 outline-none"
                           type="password"
+                          aria-label="Confirm new link password"
+                          autoComplete="new-password"
                           required
                           placeholder="Confirm new password"
                           onChange={(e) => setConfirmNewPassword(e.currentTarget.value)} />

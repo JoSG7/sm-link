@@ -48,7 +48,7 @@ export function UpdateShortModal({ isOpen, short, onClose }: UpdateShortModalPro
   }
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Update short link" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section

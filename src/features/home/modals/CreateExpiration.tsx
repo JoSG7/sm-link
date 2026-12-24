@@ -60,7 +60,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Add expiration date" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section
@@ -106,6 +106,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
                   <input className="p-2.5 rounded-e-lg border-1.5 border-neutral-800 bg-neutral-900/80
                     focus:border-amber-400 grow"
                     type="date"
+                    aria-label="Expiration date"
                     required
                     min={expirationDateRange.min}
                     max={expirationDateRange.max}
@@ -121,6 +122,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
                     <input type="time" className="grow p-2.5 rounded-e-lg border-1.5 border-neutral-800 bg-neutral-900/80
                         focus:border-amber-400"
+                      aria-label="Expiration time"
                       required
                       value={expirationHour}
                       onChange={(e) => setExpirationHour(e.currentTarget.value)} />

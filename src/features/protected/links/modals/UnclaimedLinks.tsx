@@ -26,7 +26,10 @@ const UnclaimedLink = ({ info, imgDomain, onClick }: {
 
   return (
 
-    <article className={`flex cursor-pointer gap-3 rounded-lg border-1.5 p-3 transition duration-100 ${isSelected ? "border-fuchsia-500/30 bg-fuchsia-500/10 ring-1 ring-fuchsia-500/20" : "border-neutral-800 bg-neutral-900/80 hover:border-neutral-700 hover:bg-neutral-800/80"}`}
+    <button
+      type="button"
+      aria-pressed={isSelected}
+      className={`flex cursor-pointer gap-3 rounded-lg border-1.5 p-3 text-left transition duration-100 ${isSelected ? "border-fuchsia-500/30 bg-fuchsia-500/10 ring-1 ring-fuchsia-500/20" : "border-neutral-800 bg-neutral-900/80 hover:border-neutral-700 hover:bg-neutral-800/80"}`}
       key={info.id}
       onClick={handleClick}>
 
@@ -39,7 +42,7 @@ const UnclaimedLink = ({ info, imgDomain, onClick }: {
         </p>
       </div>
 
-    </article>
+    </button>
   )
 }
 
@@ -123,7 +126,7 @@ export function UnclaimedLinksModal({ isOpen, onClose }: {
 
   return (
 
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Claim guest links" onClose={onClose}>
       <AnimatePresence>
         {
           isOpen && (

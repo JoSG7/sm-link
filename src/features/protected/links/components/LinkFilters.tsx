@@ -37,6 +37,7 @@ export function LinkFilters({
                 ? "flex-1 rounded-lg bg-blue-500/15 px-3 py-2 text-center text-sm font-medium text-blue-200 ring-1 ring-blue-500/20 transition sm:flex-none"
                 : "flex-1 rounded-lg bg-red-500/15 px-3 py-2 text-center text-sm font-medium text-red-200 ring-1 ring-red-500/20 transition sm:flex-none"
             : "flex-1 rounded-lg px-3 py-2 text-center text-sm font-medium text-neutral-400 transition hover:bg-neutral-800 hover:text-neutral-100 sm:flex-none"}
+          aria-pressed={option === filter}
           onClick={() => onFilterChange(option)}
         >
           {option === "all" ? "All" : option === "protected" ? "Protected" : "Expired"}
@@ -44,7 +45,7 @@ export function LinkFilters({
       ))}
 
       <div className="relative min-w-0 basis-full sm:ml-2 sm:w-48 sm:basis-auto">
-        <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" />
+        <IconSearch aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" />
         <Input
           value={search}
           onChange={event => onSearchChange(event.target.value)}

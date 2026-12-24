@@ -59,31 +59,36 @@ export function LinkActions({ data }: { data: LinkDetails }) {
       icon: <IconTrashFilled className="size-5" />,
       hoverClassName: "hover:border-red-500/40 hover:bg-red-500/15 hover:text-red-300",
       onClick: () => openModal("delete"),
-      disabled: data.has_user_id
+      disabled: data.has_user_id,
+      label: "Delete link"
     },
     {
       icon: <IconClockCheck className="size-5" />,
       hoverClassName: "hover:border-amber-400/40 hover:bg-amber-400/15 hover:text-amber-300",
       onClick: () => openModal("expiration"),
-      disabled: data.has_user_id || Boolean(data.expires_at)
+      disabled: data.has_user_id || Boolean(data.expires_at),
+      label: "Add expiration date"
     },
     {
       icon: <IconShieldLockFilled className="size-5" />,
       hoverClassName: "hover:border-green-400/40 hover:bg-green-400/15 hover:text-green-300",
       onClick: () => openModal("password"),
-      disabled: data.has_user_id || data.has_password
+      disabled: data.has_user_id || data.has_password,
+      label: "Add password"
     },
     {
       icon: <IconExternalLink className="size-5" />,
       hoverClassName: "hover:border-sky-400/40 hover:bg-sky-400/15 hover:text-sky-300",
       onClick: () => window.open(`https://sm-link.vercel.app/${data.short}`, "_blank", "noopener,noreferrer"),
-      disabled: false
+      disabled: false,
+      label: "Open shortened link"
     },
     {
       icon: <IconCopy className="size-5" />,
       hoverClassName: "hover:border-neutral-600 hover:bg-neutral-700 hover:text-white",
       onClick: copyToClipboard,
-      disabled: false
+      disabled: false,
+      label: "Copy shortened link"
     }
   ]
 

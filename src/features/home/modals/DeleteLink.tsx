@@ -49,7 +49,7 @@ export function DeleteLinkModal({ isOpen, short, onClose }: DeleteLinkModalProps
 
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Delete link" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section

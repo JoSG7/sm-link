@@ -12,7 +12,12 @@ export function NewLink({ short, active, onReset }: { short: string | null, acti
   }
 
   return (
-    <section className={`flex-1 rounded-2xl border border-[#ffffff12] shadow-card ${active ? "bg-card" : "bg-moss-900"}`}>
+    <section
+      className={`flex-1 rounded-2xl border border-[#ffffff12] shadow-card ${active ? "bg-card" : "bg-moss-900"}`}
+      aria-live="polite"
+      aria-hidden={!active}
+      inert={!active}
+    >
 
       <motion.div
         initial={{ opacity: 0 }}
@@ -73,8 +78,9 @@ export function NewLink({ short, active, onReset }: { short: string | null, acti
                   className="inline-flex size-10 items-center justify-center rounded-lg border border-moss-border bg-moss-850/80 text-blue-400 transition-colors hover:border-blue-400/50 hover:bg-blue-400/10 hover:text-blue-300"
                   href={`https://sm-link.vercel.app/${short}`}
                   target="_blank"
+                  rel="noopener noreferrer"
                   aria-label="Open shortened link">
-                  <IconExternalLink className="size-4" />
+                  <IconExternalLink className="size-4" aria-hidden="true" />
                 </Link>
               </motion.div>
             }
