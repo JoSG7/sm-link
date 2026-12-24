@@ -6,6 +6,7 @@ import { ShorterForm } from './components/ShorterForm'
 import { HeroTitle } from './components/Title'
 import { FeatureCard } from './components/FeatureCard'
 import { SpaceParticles } from './components/SpaceParticles'
+import { PlanetSVG } from './components/PlanetSVG'
 
 interface FeatureCardData {
   title: string
@@ -48,9 +49,7 @@ export function Hero() {
       <div className="relative mx-auto max-w-7xl">
         <main className="flex w-full flex-col gap-2 sm:gap-7">
 
-          <div className="pointer-events-none absolute -right-56 top-1/2 -z-10 h-160 w-160 -translate-y-80 rounded-full border border-green-300/8 sm:-translate-y-70" />
-
-          <div className="pointer-events-none absolute -right-40 top-1/2 -z-10 h-128 w-lg -translate-y-64 rounded-full border border-sky-300/6 sm:-translate-y-54" />
+          <PlanetSVG className="translate-x-150 -translate-y-10" />
 
           <HeroTitle />
 
@@ -58,7 +57,7 @@ export function Hero() {
 
             <div className="relative w-full lg:w-max lg:min-w-90 xl:min-w-120">
 
-              <div className="hidden pointer-events-none absolute -left-8 top-1/2 z-0 size-70 -translate-y-1/2 rounded-full border border-green-300/8 sm:block" />
+              {/* <div className="hidden pointer-events-none absolute -left-8 top-1/2 z-0 size-70 -translate-y-1/2 rounded-full border border-green-300/8 sm:block" /> */}
 
               <div className="relative z-10 flex flex-col gap-4">
                 {featureCards.map((feature) => (

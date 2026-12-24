@@ -57,9 +57,10 @@ export function ProtectedLinkCard({ data }: { data: LinkDetails }) {
 
         <button className="rounded-xl border border-neutral-700/70 bg-neutral-800/70 p-2 text-neutral-300 transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-300"
           type="button"
+          aria-label="Remove link password"
           onClick={() => setIsModalOpen(true)}>
 
-          <IconTrashFilled className="size-5" />
+          <IconTrashFilled className="size-5" aria-hidden="true" />
         </button>
       </footer>
 

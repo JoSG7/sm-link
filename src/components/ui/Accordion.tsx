@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react'
+import { ReactNode, useId, useState } from 'react'
 import { motion, AnimatePresence } from "framer-motion"
 
 type AccordionItem = {
@@ -9,6 +9,7 @@ type AccordionItem = {
 
 export function Accordion({ items, buttonClass = "" }: { items: AccordionItem[], buttonClass?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const accordionId = useId()
 
   const toggle = (index: number) => {
     setOpenIndex(prev => (prev === index ? null : index))
@@ -24,6 +25,8 @@ export function Accordion({ items, buttonClass = "" }: { items: AccordionItem[],
 
             <button className={`w-full ${buttonClass}`}
               type='button'
+              aria-expanded={openIndex === index}
+              aria-controls={`${accordionId}-panel-${index}`}
               onClick={() => {
                 toggle(index)
               }}>
@@ -34,6 +37,8 @@ export function Accordion({ items, buttonClass = "" }: { items: AccordionItem[],
             <AnimatePresence initial={false}>
               {openIndex === index && (
                 <motion.div
+                  id={`${accordionId}-panel-${index}`}
+                  role="region"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}

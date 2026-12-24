@@ -120,8 +120,8 @@ export function LinkViewsAreaChart({ views }: { views: DailyStatusView[] }) {
 						{hasWrongPassword && <span className="flex items-center gap-2"><span className="size-2.5 rounded-sm bg-red-500" />Wrong password</span>}
 					</div>
 					<Select value={dateRange} onValueChange={value => setDateRange(value as DateRange)}>
-						<SelectTrigger size="sm" className="w-40 border-neutral-800 bg-neutral-900 text-neutral-200">
-							<SelectValue />
+						<SelectTrigger size="sm" aria-label="Filter chart by date range" className="w-40 border-neutral-800 bg-neutral-900 text-neutral-200">
+							<SelectValue placeholder="Date range" />
 						</SelectTrigger>
 						<SelectContent className="border-neutral-800 bg-neutral-900 text-neutral-200">
 							{Object.entries(dateRangeOptions).map(([value, option]) => (

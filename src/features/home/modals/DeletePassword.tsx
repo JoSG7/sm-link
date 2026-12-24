@@ -21,7 +21,7 @@ export function DeletePasswordModal({ isOpen, short, onClose }: DeletePasswordMo
   const dispatch = useDispatch()
 
   const handleDelete = async (e: SubmitEvent) => {
-    
+
     e.preventDefault()
     setSubmiting(true)
 
@@ -45,7 +45,7 @@ export function DeletePasswordModal({ isOpen, short, onClose }: DeletePasswordMo
 
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Remove link password" onClose={onClose}>
       <AnimatePresence>
         {
           isOpen && (
@@ -80,13 +80,13 @@ export function DeletePasswordModal({ isOpen, short, onClose }: DeletePasswordMo
                 <div className="pt-4 flex justify-start">
                   <button className="py-2 px-4 flex items-center gap-2 text-sm rounded-lg bg-linear-to-b from-red-500 to-red-600/50
                   disabled:opacity-30 cursor-pointer"
-                  disabled={submiting}>
-                  {
-                    submiting ?
-                      <IconLoader2 className="size-4 animate-spin" /> :
+                    disabled={submiting}>
+                    {
+                      submiting ?
+                        <IconLoader2 className="size-4 animate-spin" /> :
 
-                      <IconTrash className="size-4 " />
-                  }
+                        <IconTrash className="size-4 " />
+                    }
                     {submiting ? "Deleting..." : "Delete"}
 
                   </button>

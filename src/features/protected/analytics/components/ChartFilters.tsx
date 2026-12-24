@@ -41,7 +41,7 @@ export function AnalyticsChartFilters({
 
 
       <Select value={dateRange} onValueChange={value => onDateRangeChange(value as DateRange)}>
-        <SelectTrigger size="sm" className="w-36 border-neutral-800 bg-neutral-900 text-neutral-200">
+        <SelectTrigger size="sm" aria-label="Filter by date range" className="w-36 border-neutral-800 bg-neutral-900 text-neutral-200">
           <SelectValue placeholder="Date range" />
         </SelectTrigger>
         <SelectContent className="border-neutral-800 bg-neutral-900 text-neutral-200">
@@ -53,7 +53,7 @@ export function AnalyticsChartFilters({
       </Select>
 
       <Select value={visitStatus} onValueChange={value => onVisitStatusChange(value as VisitStatus)}>
-        <SelectTrigger size="sm" className="w-44 border-neutral-800 bg-neutral-900 text-neutral-200">
+        <SelectTrigger size="sm" aria-label="Filter by visit status" className="w-44 border-neutral-800 bg-neutral-900 text-neutral-200">
           <SelectValue placeholder="Visit status" />
         </SelectTrigger>
         <SelectContent className="border-neutral-800 bg-neutral-900 text-neutral-200">
@@ -64,7 +64,7 @@ export function AnalyticsChartFilters({
       </Select>
 
       <Select value={deviceType} onValueChange={value => onDeviceTypeChange(value as DeviceType)}>
-        <SelectTrigger size="sm" className="w-36 border-neutral-800 bg-neutral-900 text-neutral-200">
+        <SelectTrigger size="sm" aria-label="Filter by device type" className="w-36 border-neutral-800 bg-neutral-900 text-neutral-200">
           <SelectValue placeholder="Device" />
         </SelectTrigger>
         <SelectContent className="border-neutral-800 bg-neutral-900 text-neutral-200">
@@ -75,7 +75,7 @@ export function AnalyticsChartFilters({
       </Select>
 
       <div className="relative w-64">
-        <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" />
+        <IconSearch aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500" />
         <Input
           type="search"
           value={search}

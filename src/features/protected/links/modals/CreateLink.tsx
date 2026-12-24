@@ -8,6 +8,7 @@ import { IconCalendar, IconCheck, IconEditCircle, IconLoader, IconLock, IconPape
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { LinkServices } from "@/services/link.service"
+import { getExpirationDateRange } from "@/utils/expiration-date"
 
 
 interface CreateSmLinkModalProps {
@@ -24,6 +25,7 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
   const [password, setPassword] = useState("")
   const [expirationDate, setExpirationDate] = useState("")
   const router = useRouter()
+  const expirationDateRange = getExpirationDateRange()
 
   const handleCreate = async (e: SubmitEvent) => {
 
@@ -90,7 +92,7 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
 
   return (
 
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Create SmLink" onClose={onClose}>
       <AnimatePresence>
         {
           isOpen && (
@@ -143,6 +145,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                       <input
                         className="grow bg-transparent p-2.5 outline-none"
                         type="url"
+                        aria-label="Original URL"
+                        autoComplete="url"
                         required
                         placeholder="https://example.com/long-url-to-short"
                         onChange={(e) => setOriginal(e.currentTarget.value)} />
@@ -156,6 +160,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                           <input
                             className="grow bg-transparent p-2.5 outline-none"
                             type="text"
+                            aria-label="Custom short link"
+                            autoComplete="off"
                             maxLength={20}
                             placeholder="Maximum 20 characters"
                             onChange={(e) => setShort(e.currentTarget.value.trim().replace(/\s+/g, ""))} />
@@ -179,6 +185,8 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                         <input
                           className="grow bg-transparent p-2.5 outline-none"
                           type="password"
+                          aria-label="Optional link password"
+                          autoComplete="new-password"
                           placeholder="No spaces"
                           onChange={(e) => setPassword(e.currentTarget.value.replace(/\s+/g, ""))} />
                       </article>
@@ -189,8 +197,9 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
                         <input
                           className="grow bg-transparent p-2.5 outline-none"
                           type="date"
-                          min={new Date().toISOString().split("T")[0]}
-                          max="2026-12-31"
+                          aria-label="Optional expiration date"
+                          min={expirationDateRange.min}
+                          max={expirationDateRange.max}
                           value={expirationDate}
                           onChange={(e) => setExpirationDate(e.currentTarget.value)} />
                       </article>

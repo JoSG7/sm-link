@@ -76,14 +76,21 @@ export function MenuDrawer() {
 
   return (
 
-    <motion.section className={`h-screen fixed inset-0 bg-black/70 backdrop-blur-sm z-20 ${isOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+    <motion.section
+      id="recent-links-menu"
+      role="dialog"
+      aria-label="Recent and protected links"
+      aria-modal={isOpen}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
+      className={`h-screen fixed inset-0 bg-black/70 backdrop-blur-sm z-20 ${isOpen ? "pointer-events-auto" : "pointer-events-none"}`}
       layout
       onClick={() => { dispatch(toggleMenuDrawer()) }}
       initial={false}
       animate={{ opacity: isOpen ? 1 : 0 }}
       transition={{ duration: 0.1 }} >
 
-      <motion.nav className={`max-w-xl absolute bottom-0 bg-moss-950 border-neutral-800 overflow-y-auto ${navWidth} border-t-1.5 sm:right-0 sm:border-l-1.5 sm:border-t-0 lg:border-l `}
+      <motion.nav aria-label="Recent links menu" className={`max-w-xl absolute bottom-0 bg-moss-950 border-neutral-800 overflow-y-auto ${navWidth} border-t-1.5 sm:right-0 sm:border-l-1.5 sm:border-t-0 lg:border-l `}
         layout
         onClick={(e) => e.stopPropagation()}
         initial={false}

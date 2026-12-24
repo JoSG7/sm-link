@@ -73,16 +73,19 @@ export function AccessLinkForm({ short, linkID }: { short: string, linkID?: stri
           <section className="p-4 pt-0 flex flex-col gap-4 lg:p-5 lg:pt-0">
 
             <article className="flex items-center text-xs grow lg:text-sm">
-              <div className="p-2.5 rounded-s-lg border-1.5 border-e-0 border-neutral-800 bg-neutral-900/80">
+              <label htmlFor="access-password" className="sr-only">Link password</label>
+              <div className="p-2.5 rounded-s-lg border-1.5 border-e-0 border-neutral-800 bg-neutral-900/80" aria-hidden="true">
                 <IconKey className="size-4 lg:size-5" />
               </div>
 
               <input
                 id="access-password"
+                name="password"
                 className="grow p-2.5 rounded-e-lg border-1.5 border-neutral-800 bg-neutral-900/80 focus:border-green-600"
                 type="password"
                 required
                 autoFocus
+                autoComplete="current-password"
                 placeholder="Enter the password"
                 value={password}
                 onChange={(e) => setPassword(e.currentTarget.value)} />
@@ -92,7 +95,8 @@ export function AccessLinkForm({ short, linkID }: { short: string, linkID?: stri
               <button
                 type="submit"
                 className="max-w-max py-2 px-4 flex items-center gap-2 text-xs rounded-lg cursor-pointer disabled:opacity-50 bg-linear-to-b from-green-500 to-green-500/50 lg:text-sm"
-                disabled={submiting}>
+                disabled={submiting}
+                aria-busy={submiting}>
 
                 {
                   submiting ?

@@ -35,7 +35,7 @@ export function DeleteExpirationModal({ isOpen, short, onClose }: DeleteExpirati
   }
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Remove expiration date" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section

@@ -55,12 +55,11 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreatePasswordMo
 
 
   return (
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Add link password" onClose={onClose}>
       <AnimatePresence>
         {isOpen && (
           <motion.section
-            className={`fixed inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-sm ${submiting && "pointer-events-none"}`}
-            translate="no"
+            className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm ${submiting ? "pointer-events-none" : ""}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -102,6 +101,8 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreatePasswordMo
                     <input
                       className="grow rounded-e-lg border-1.5 border-neutral-800 bg-neutral-900/80 p-2.5 focus:border-green-600"
                       type="password"
+                      aria-label="New link password"
+                      autoComplete="new-password"
                       required
                       placeholder="New password"
                       onChange={(e) => setPassword(e.currentTarget.value)}
@@ -116,6 +117,8 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreatePasswordMo
                     <input
                       className="grow rounded-e-lg border-1.5 border-neutral-800 bg-neutral-900/80 p-2.5 focus:border-green-600"
                       type="password"
+                      aria-label="Confirm new link password"
+                      autoComplete="new-password"
                       required
                       placeholder="Confirm new password"
                       onChange={(e) => setConfirmPassword(e.currentTarget.value)}

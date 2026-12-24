@@ -8,6 +8,7 @@ import { IconAlarmPlus, IconCalendarPlus, IconCheck, IconClockHour3, IconLoader 
 import { toast } from "sonner";
 import { LinkServices } from "@/services/link.service";
 import { useRouter } from "next/navigation";
+import { getExpirationDateRange } from "@/utils/expiration-date";
 
 interface CreateExpirationModalProps {
   isOpen: boolean
@@ -21,6 +22,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
   const [expirationDate, setExpirationDate] = useState("")
   const [expirationHour, setExpirationHour] = useState("")
   const router = useRouter()
+  const expirationDateRange = getExpirationDateRange()
 
   const handleCreate = async (e: SubmitEvent) => {
 
@@ -59,7 +61,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
   return (
 
-    <ModalLayout>
+    <ModalLayout isOpen={isOpen} label="Add expiration date" onClose={onClose}>
       <AnimatePresence>
         {
           isOpen && (
@@ -108,9 +110,10 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
                       <input className="grow bg-transparent p-2.5 outline-none"
                       type="date"
+                      aria-label="Expiration date"
                       required
-                      min={new Date().toISOString().split("T")[0]}
-                      max={"2026-12-31"}
+                      min={expirationDateRange.min}
+                      max={expirationDateRange.max}
                       value={expirationDate}
                       onChange={(e) => setExpirationDate(e.currentTarget.value)} />
                   </article>
@@ -122,6 +125,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
                         <input className="grow bg-transparent p-2.5 outline-none"
                         type="time"
+                        aria-label="Expiration time"
                         required
                         placeholder="Select an hour"
                         value={expirationHour}

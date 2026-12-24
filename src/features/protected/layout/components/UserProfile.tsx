@@ -36,18 +36,18 @@ export function UserProfile({ user, side = "right" }: { user: User | null; side?
 
     <DropdownMenu>
 
-      <DropdownMenuTrigger>
+      <DropdownMenuTrigger aria-label="Open user menu">
         {
           user ?
             <Image className="size-9 rounded-full cursor-pointer"
               src={user.user_metadata.avatar_url}
               width={36}
               height={36}
-              alt="userPhoto"
+              alt=""
               loading="eager"
             />
             :
-            <div className="size-9 rounded-full cursor-pointer bg-neutral-900 flex items-center justify-center border border-neutral-800">
+            <div className="size-9 rounded-full cursor-pointer bg-neutral-900 flex items-center justify-center border border-neutral-800" aria-hidden="true">
               <IconUserFilled className="size-5 text-neutral-400" />
             </div>
         }
@@ -64,21 +64,19 @@ export function UserProfile({ user, side = "right" }: { user: User | null; side?
 
         <DropdownMenuSeparator className="bg-neutral-800" />
 
-        <DropdownMenuItem className="hover:bg-neutral-800">
-          {
-            user ?
-              <button className="w-full flex gap-1 items-center cursor-pointer"
-                onClick={handleLogOut}>
-                <IconLogout className="size-4" />
-                Log Out
-              </button>
-              :
-              <Link href="/" className="w-full flex gap-1 items-baseline" >
-                <IconLogout className="size-4" />
-                Exit
-              </Link>
-          }
-        </DropdownMenuItem>
+        {user ? (
+          <DropdownMenuItem className="cursor-pointer gap-1 hover:bg-neutral-800" onSelect={() => void handleLogOut()}>
+            <IconLogout className="size-4" aria-hidden="true" />
+            Log Out
+          </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem asChild className="hover:bg-neutral-800">
+            <Link href="/" className="flex w-full items-baseline gap-1">
+              <IconLogout className="size-4" aria-hidden="true" />
+              Exit
+            </Link>
+          </DropdownMenuItem>
+        )}
 
       </DropdownMenuContent>
 
