@@ -9,7 +9,7 @@ import { AnalyticsService } from "@/services/analytics.service"
 
 export function AccessLinkForm({ short, linkID }: { short: string, linkID?: string }) {
 
-  const [submiting, setSubmiting] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [password, setPassword] = useState("")
 
   if (!linkID) return null
@@ -17,7 +17,7 @@ export function AccessLinkForm({ short, linkID }: { short: string, linkID?: stri
   const handleRedirect = async (e: SubmitEvent) => {
 
     e.preventDefault()
-    setSubmiting(true)
+    setSubmitting(true)
 
     try {
 
@@ -40,7 +40,7 @@ export function AccessLinkForm({ short, linkID }: { short: string, linkID?: stri
       })
 
       toast.error("Wrong Password")
-      setSubmiting(false)
+      setSubmitting(false)
     }
   }
 
@@ -95,17 +95,17 @@ export function AccessLinkForm({ short, linkID }: { short: string, linkID?: stri
               <button
                 type="submit"
                 className="max-w-max py-2 px-4 flex items-center gap-2 text-xs rounded-lg cursor-pointer disabled:opacity-50 bg-linear-to-b from-green-500 to-green-500/50 lg:text-sm"
-                disabled={submiting}
-                aria-busy={submiting}>
+                disabled={submitting}
+                aria-busy={submitting}>
 
                 {
-                  submiting ?
+                  submitting ?
                     <IconLoader2 className="size-4 animate-spin" />
                     :
                     <IconCheck className="size-4" />
                 }
 
-                {submiting ? "Validating..." : "Enter"}
+                {submitting ? "Validating..." : "Enter"}
 
               </button>
             </div>

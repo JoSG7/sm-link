@@ -1,7 +1,6 @@
 "use client"
 
 import ModalLayout from "@/components/modals/ModalLayout";
-import { AnimatePresence } from "framer-motion";
 import { SubmitEvent, useState } from "react";
 import { motion } from "framer-motion";
 import { IconCheck, IconKey, IconLoader, IconLockCheck, IconLockFilled } from "@tabler/icons-react";
@@ -17,7 +16,7 @@ interface CreateUserLinkPasswordModalProps {
 
 export function CreatePasswordModal({ isOpen, short, onClose }: CreateUserLinkPasswordModalProps) {
 
-  const [submiting, setSubmiting] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const router = useRouter()
@@ -28,7 +27,7 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreateUserLinkPa
 
     if (confirmPassword == password) {
 
-      setSubmiting(true)
+      setSubmitting(true)
 
       try {
 
@@ -43,7 +42,7 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreateUserLinkPa
       } finally {
 
         onClose()
-        setSubmiting(false)
+        setSubmitting(false)
 
       }
 
@@ -56,98 +55,87 @@ export function CreatePasswordModal({ isOpen, short, onClose }: CreateUserLinkPa
 
 
   return (
+    <ModalLayout
+      isOpen={isOpen}
+      label="Add link password"
+      submitting={submitting}
+      onClickOutside={() => {
+        setPassword("")
+        setConfirmPassword("")
+        onClose()
+      }}
+    >
+      <motion.form className="flex w-[90vw] max-h-[90vh] min-h-0 max-w-145 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 sm:w-[80vw] lg:w-[70vw]"
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.8, opacity: 0 }}
+        transition={{ duration: 0.1 }}
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={handleCreate}>
 
-    <ModalLayout isOpen={isOpen} label="Add link password" onClose={onClose}>
-      <AnimatePresence>
-        {
-          isOpen && (
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-800 px-5 p-4 sm:py-5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-2.5">
+              <IconLockFilled className="size-5 text-green-400" />
+            </div>
 
-            <motion.section className={`fixed inset-0 z-30 flex items-center justify-center bg-black/80 backdrop-blur-sm ${submiting && "pointer-events-none"}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => {
-                setPassword("")
-                setConfirmPassword("")
-                onClose()
-              }}>
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-green-300">Password protection</p>
+              <h1 className="truncate text-lg font-semibold text-white">Add password</h1>
+            </div>
+          </div>
 
-              <motion.form className="flex w-[90vw] max-h-[90vh] min-h-0 max-w-145 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 sm:w-[80vw] lg:w-[70vw]"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.1 }}
-                onClick={(e) => e.stopPropagation()}
-                onSubmit={handleCreate}>
+          <button
+            type="submit"
+            className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-green-500 to-green-500/50 px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={submitting}
+          >
+            {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
+            <span className="hidden sm:inline">Create</span>
+          </button>
+        </header>
 
-                <header className="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-800 px-5 p-4 sm:py-5 sm:px-6">
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div className="rounded-lg border border-green-500/30 bg-green-500/10 p-2.5">
-                      <IconLockFilled className="size-5 text-green-400" />
-                    </div>
+        <section className="min-h-0 flex-1 overflow-y-auto p-6">
+          <div className="flex flex-col gap-4">
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">PASSWORD DETAILS</h2>
+              <p className="text-sm text-neutral-500">Set a password to protect this SmLink.</p>
+            </div>
 
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-green-300">Password protection</p>
-                      <h1 className="truncate text-lg font-semibold text-white">Add password</h1>
-                    </div>
-                  </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-                  <button
-                    type="submit"
-                    className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-green-500 to-green-500/50 px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-                    disabled={submiting}
-                  >
-                    {submiting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-                    <span className="hidden sm:inline">Create</span>
-                  </button>
-                </header>
+              <article className="flex grow items-center rounded-lg border-1.5 border-neutral-800 bg-neutral-900/80 text-sm focus-within:border-green-600">
+                <IconKey className="ml-3 size-5 text-neutral-500" />
 
-                <section className="min-h-0 flex-1 overflow-y-auto p-6">
-                  <div className="flex flex-col gap-4">
-                    <div>
-                      <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">PASSWORD DETAILS</h2>
-                      <p className="text-sm text-neutral-500">Set a password to protect this SmLink.</p>
-                    </div>
+                <input className="grow bg-transparent p-2.5 outline-none"
+                  type="password"
+                  aria-label="New link password"
+                  autoComplete="new-password"
+                  required
+                  placeholder="New password"
+                  onChange={(e) => setPassword(e.currentTarget.value)} />
+              </article>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <article className="flex grow items-center rounded-lg border-1.5 border-neutral-800 bg-neutral-900/80 text-sm focus-within:border-green-600">
+                <IconLockCheck className="ml-3 size-5 text-neutral-500" />
 
-                      <article className="flex grow items-center rounded-lg border-1.5 border-neutral-800 bg-neutral-900/80 text-sm focus-within:border-green-600">
-                        <IconKey className="ml-3 size-5 text-neutral-500" />
+                <input className="grow bg-transparent p-2.5 outline-none"
+                  type="password"
+                  aria-label="Confirm new link password"
+                  autoComplete="new-password"
+                  required
+                  placeholder="Confirm new password"
+                  onChange={(e) => setConfirmPassword(e.currentTarget.value)} />
+              </article>
+            </div>
 
-                        <input className="grow bg-transparent p-2.5 outline-none"
-                          type="password"
-                          aria-label="New link password"
-                          autoComplete="new-password"
-                          required
-                          placeholder="New password"
-                          onChange={(e) => setPassword(e.currentTarget.value)} />
-                      </article>
+            <p className="rounded-lg border-1.5 border-green-500/30 bg-green-500/10 p-2.5 text-sm text-green-300">
+              This link will require a password to open.
+            </p>
+          </div>
 
-                      <article className="flex grow items-center rounded-lg border-1.5 border-neutral-800 bg-neutral-900/80 text-sm focus-within:border-green-600">
-                        <IconLockCheck className="ml-3 size-5 text-neutral-500" />
-
-                        <input className="grow bg-transparent p-2.5 outline-none"
-                          type="password"
-                          aria-label="Confirm new link password"
-                          autoComplete="new-password"
-                          required
-                          placeholder="Confirm new password"
-                          onChange={(e) => setConfirmPassword(e.currentTarget.value)} />
-                      </article>
-                    </div>
-
-                    <p className="rounded-lg border-1.5 border-green-500/30 bg-green-500/10 p-2.5 text-sm text-green-300">
-                      This link will require a password to open.
-                    </p>
-                  </div>
-
-                </section>
-              </motion.form>
-            </motion.section>
-
-          )
-        }
-      </AnimatePresence>
+        </section>
+      </motion.form>
     </ModalLayout>
   )
 }

@@ -6,7 +6,7 @@ import { LinkDetails } from "@/types/global"
 import { IconCheck, IconLoader, IconUserCheck } from "@tabler/icons-react"
 import { SubmitEvent, useEffect, useState } from "react"
 import { toast } from "sonner"
-import { AnimatePresence, motion } from "framer-motion"
+import { motion } from "framer-motion"
 import ModalLayout from "@/components/modals/ModalLayout"
 import { useRouter } from "next/navigation"
 
@@ -55,7 +55,7 @@ export function UnclaimedLinksModal({ isOpen, onClose }: {
   const [loading, setLoading] = useState(true)
   const [guestLinks, setGuestLinks] = useState<LinkDetails[] | []>([])
   const [selectedLinks, setSelectedLinks] = useState<string[]>([])
-  const [submiting, setSubmiting] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const router = useRouter()
 
   const addToSelected = (id: string) => {
@@ -102,7 +102,7 @@ export function UnclaimedLinksModal({ isOpen, onClose }: {
 
     } else {
 
-      setSubmiting(true)
+      setSubmitting(true)
 
       try {
 
@@ -117,7 +117,7 @@ export function UnclaimedLinksModal({ isOpen, onClose }: {
 
       } finally {
 
-        setSubmiting(false)
+        setSubmitting(false)
 
       }
     }
@@ -125,81 +125,70 @@ export function UnclaimedLinksModal({ isOpen, onClose }: {
 
 
   return (
+    <ModalLayout
+      isOpen={isOpen}
+      label="Claim guest links"
+      submitting={submitting}
+      onClickOutside={onClose}
+    >
+      <motion.form className="flex max-h-[90vh] min-h-0 w-[90vw] max-w-170 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 sm:w-[80vw] lg:w-[70vw]"
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.8, opacity: 0 }}
+        transition={{ duration: 0.1 }}
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={handleClaim}>
 
-    <ModalLayout isOpen={isOpen} label="Claim guest links" onClose={onClose}>
-      <AnimatePresence>
-        {
-          isOpen && (
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-800 px-5 py-4 sm:px-6 sm:py-5">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-500/10 p-2.5">
+              <IconUserCheck className="size-5 text-fuchsia-300" />
+            </div>
 
-            <motion.section className={`fixed inset-0 z-30 bg-black/80 flex items-center justify-center backdrop-blur-sm ${submiting && "pointer-events-none"}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => {
-                onClose()
-              }}>
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-fuchsia-300">Guest links</p>
+              <h1 className="truncate text-lg font-semibold text-white">Claim your links</h1>
+            </div>
+          </div>
 
-              <motion.form className="flex max-h-[90vh] min-h-0 w-[90vw] max-w-170 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 sm:w-[80vw] lg:w-[70vw]"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.8, opacity: 0 }}
-                transition={{ duration: 0.1 }}
-                onClick={(e) => e.stopPropagation()}
-                onSubmit={handleClaim}>
+          <button
+            className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-fuchsia-500 to-fuchsia-500/50 px-3 py-2 text-sm font-semibold text-white transition-colors hover:from-fuchsia-400 hover:to-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={submitting}
+          >
+            {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
+            <span className="hidden sm:inline">Claim</span>
+          </button>
+        </header>
 
-                <header className="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-800 px-5 py-4 sm:px-6 sm:py-5">
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div className="rounded-lg border border-fuchsia-500/30 bg-fuchsia-500/10 p-2.5">
-                      <IconUserCheck className="size-5 text-fuchsia-300" />
-                    </div>
+        <section className="min-h-0 flex-1 overflow-y-auto p-6">
+          <div className="flex flex-col gap-4">
+            <div className="pb-1">
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">SELECT LINKS</h2>
+              <p className="text-sm text-neutral-500">Choose the guest links you want to move to your account.</p>
+            </div>
 
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-fuchsia-300">Guest links</p>
-                      <h1 className="truncate text-lg font-semibold text-white">Claim your links</h1>
-                    </div>
-                  </div>
-
-                  <button
-                    className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-fuchsia-500 to-fuchsia-500/50 px-3 py-2 text-sm font-semibold text-white transition-colors hover:from-fuchsia-400 hover:to-fuchsia-500 disabled:cursor-not-allowed disabled:opacity-50"
-                    disabled={submiting}
-                  >
-                    {submiting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-                    <span className="hidden sm:inline">Claim</span>
-                  </button>
-                </header>
-
-                <section className="min-h-0 flex-1 overflow-y-auto p-6">
-                  <div className="flex flex-col gap-4">
-                    <div className="pb-1">
-                      <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">SELECT LINKS</h2>
-                      <p className="text-sm text-neutral-500">Choose the guest links you want to move to your account.</p>
-                    </div>
-
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {loading ? (
-                        Array.from({ length: 4 }, (_, index) => (
-                          <div className="h-16 animate-pulse rounded-lg border border-neutral-800 bg-neutral-900/80" key={index} />
-                        ))
-                      ) : (
-                        guestLinks.map(el => {
-                          const domain = new URL(el.original).hostname
-                          return (
-                            <UnclaimedLink
-                              key={el.id}
-                              imgDomain={domain}
-                              info={el}
-                              onClick={() => addToSelected(el.id)}
-                            />
-                          )
-                        })
-                      )}
-                    </div>
-                  </div>
-                </section>
-              </motion.form>
-            </motion.section>
-          )}
-      </AnimatePresence>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {loading ? (
+                Array.from({ length: 4 }, (_, index) => (
+                  <div className="h-16 animate-pulse rounded-lg border border-neutral-800 bg-neutral-900/80" key={index} />
+                ))
+              ) : (
+                guestLinks.map(el => {
+                  const domain = new URL(el.original).hostname
+                  return (
+                    <UnclaimedLink
+                      key={el.id}
+                      imgDomain={domain}
+                      info={el}
+                      onClick={() => addToSelected(el.id)}
+                    />
+                  )
+                })
+              )}
+            </div>
+          </div>
+        </section>
+      </motion.form>
     </ModalLayout>
   )
 }

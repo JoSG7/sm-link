@@ -15,7 +15,7 @@ export function ShorterForm() {
   const [original, setOriginal] = useState("")
   const [short, setShort] = useState<null | string>(null)
   const [showForm, setShowForm] = useState(true)
-  const [submiting, setSubmiting] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const dispatch = useDispatch()
   const width = useScreenSize()
   const isMobile = width > 0 && width < 1024
@@ -28,7 +28,7 @@ export function ShorterForm() {
   const handleSubmit = async (e: SubmitEvent) => {
 
     e.preventDefault()
-    setSubmiting(true)
+    setSubmitting(true)
 
     try {
 
@@ -44,7 +44,7 @@ export function ShorterForm() {
 
     } finally {
 
-      setSubmiting(false)
+      setSubmitting(false)
       setOriginal("")
 
     }
@@ -104,7 +104,7 @@ export function ShorterForm() {
                 id="original-url"
                 name="original"
                 placeholder="https://example.com/long-url"
-                disabled={submiting}
+                disabled={submitting}
                 autoComplete="url"
                 value={original}
                 type="url"
@@ -113,8 +113,8 @@ export function ShorterForm() {
 
               <button className="py-2.5 flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-green-500 to-blue-700 px-5 font-medium text-white disabled:opacity-30 sm:min-w-32 sm:p-0"
                 type="submit"
-                disabled={submiting}
-                aria-busy={submiting}>
+                disabled={submitting}
+                aria-busy={submitting}>
                 <IconBolt className="size-5" aria-hidden="true" />
                 <span>Shorten</span>
               </button>
