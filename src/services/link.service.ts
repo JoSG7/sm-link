@@ -10,9 +10,7 @@ export class LinkServices {
   async getSmLinks(isGuest?: boolean) {
 
     const { data } = await api.get<LinkDetails[]>("links", {
-      params: {
-        guest: isGuest || false
-      }
+      params: isGuest ? { guest: true } : undefined
     })
     return data
 

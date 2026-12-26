@@ -14,9 +14,9 @@ const createBase64Code = (): string => {
 export async function GET(req: NextRequest) {
 
   const supabase = await createSupabaseServerClient()
-  const isGuest = req.nextUrl.searchParams.get("guest")
+  const requestGuestLinks = req.nextUrl.searchParams.get("guest") === "true"
 
-  if (isGuest) {
+  if (requestGuestLinks) {
 
     const { data, error } = await supabase.rpc("get_guest_links")
 
