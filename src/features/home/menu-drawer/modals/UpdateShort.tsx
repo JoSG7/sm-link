@@ -82,7 +82,7 @@ export function UpdateShortModal({ isOpen, short, onClose }: UpdateShortModalPro
             disabled={submitting || !isValid || !hasChanges}
           >
             {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-            <span>Save</span>
+            <span>{submitting ? "Saving..." : "Save"}</span>
           </button>
         </header>
 

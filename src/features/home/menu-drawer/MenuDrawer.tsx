@@ -11,9 +11,9 @@ import { RootState } from "@/store/store-config"
 import { toggleMenuDrawer } from "@/store/modal-slice"
 import { toast } from "sonner"
 import { LinkServices } from "@/services/link.service"
-import { LinkCardSkeleton, ProtectedLinkCardSkeleton } from "../../ui/LoadingSkeleton"
+import { LinkCardSkeleton, ProtectedLinkCardSkeleton } from "./components/LoadingSkeleton"
 import { SmLinkCard } from "./components/SmLinkCard"
-import { EmptyLinks } from "../../ui/EmptyLinks"
+import { EmptyLinks } from "./components/EmptyLinks"
 import { ProtectedLinkCard } from "./components/ProtectedLinkCard"
 
 

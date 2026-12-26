@@ -1,6 +1,6 @@
-import { AccessLinkForm } from "@/features/home/ui/AccessLinkForm";
-import { LinkIsExpired } from "@/features/home/ui/LinkIsExpired";
-import { LinkAccessMessage } from "@/features/home/ui/LinkAccessMessage";
+import { AccessLinkForm } from "@/features/link-access/AccessLinkForm";
+import { LinkIsExpired } from "@/features/link-access/LinkIsExpired";
+import { LinkAccessMessage } from "@/features/link-access/LinkAccessMessage";
 import { SmLink } from "@/types/global";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getGuestID } from "@/utils/auth/cookies";

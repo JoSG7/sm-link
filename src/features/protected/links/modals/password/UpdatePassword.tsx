@@ -93,7 +93,7 @@ export function UpdatePasswordModal({ isOpen, short, onClose }: UpdatePasswordMo
 
           <button type="submit" className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-green-500 to-green-500/50 px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50" disabled={submitting}>
             {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-            <span className="hidden sm:inline">Update</span>
+            <span className="hidden sm:inline">{submitting ? "Updating..." : "Update"}</span>
           </button>
         </header>
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { IconArrowRight, IconBolt } from "@tabler/icons-react"
+import { IconArrowRight, IconBolt, IconLoader } from "@tabler/icons-react"
 import { SubmitEvent, useState } from "react"
 import { toast } from "sonner"
 import { NewLink } from "./NewLink"
@@ -111,12 +111,12 @@ export function ShorterForm() {
                 required
                 onChange={(e) => setOriginal(e.currentTarget.value.trim())} />
 
-              <button className="py-2.5 flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-green-500 to-blue-700 px-5 font-medium text-white disabled:opacity-30 sm:min-w-32 sm:p-0"
+              <button className="py-2.5 flex items-center justify-center gap-2 rounded-lg bg-linear-to-r from-green-500 to-blue-700 px-5 font-medium text-white disabled:cursor-not-allowed disabled:opacity-50 sm:min-w-32 sm:p-0"
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting}>
-                <IconBolt className="size-5" aria-hidden="true" />
-                <span>Shorten</span>
+                {submitting ? <IconLoader className="size-5 animate-spin" /> : <IconBolt className="size-5" aria-hidden="true" />}
+                <span>{submitting ? "Shortening..." : "Shorten"}</span>
               </button>
             </section>
           </form>

@@ -87,7 +87,7 @@ export function CreateExpirationModal({ isOpen, short, onClose }: CreateExpirati
 
           <button type="submit" className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-amber-500 to-amber-500/50 px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50" disabled={submitting}>
             {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-            <span className="hidden sm:inline">Create</span>
+            <span className="hidden sm:inline">{submitting ? "Creating..." : "Create"}</span>
           </button>
         </header>
 

@@ -4,10 +4,10 @@ import { IconClockCheck, IconCopy, IconExternalLink, IconPencil, IconShieldLockF
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { LinkDetails } from "@/types/global"
-import { CreatePasswordModal } from "@/features/home/modals/CreatePassword"
-import { CreateExpirationModal } from "@/features/home/modals/CreateExpiration"
-import { DeleteLinkModal } from "@/features/home/modals/DeleteLink"
-import { UpdateShortModal } from "@/features/home/modals/UpdateShort"
+import { CreatePasswordModal } from "@/features/home/menu-drawer/modals/CreatePassword"
+import { CreateExpirationModal } from "@/features/home/menu-drawer/modals/CreateExpiration"
+import { DeleteLinkModal } from "@/features/home/menu-drawer/modals/DeleteLink"
+import { UpdateShortModal } from "@/features/home/menu-drawer/modals/UpdateShort"
 
 type LinkAction = "update" | "password" | "expiration" | "delete"
 

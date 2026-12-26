@@ -7,9 +7,9 @@ import { IconArrowUpRight } from "@tabler/icons-react"
 import { PreviewContent } from "./components/PreviewContent"
 import { PreviewNavigation } from "./components/PreviewNavigation"
 import { PreviewSidebar } from "./components/PreviewSidebar"
-import { type PreviewView, viewMeta } from "./preview-data"
+import { type PreviewView, viewMeta } from "./demo-data"
 
-export function DashboardPreview() {
+export function ProductDemo() {
   const [activeView, setActiveView] = useState<PreviewView>("dashboard")
   const activeMeta = viewMeta[activeView]
 

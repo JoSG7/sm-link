@@ -53,42 +53,49 @@ export function DeleteLinkModal({ isOpen, short, onClose }: DeleteLinkModalProps
       submitting={submitting}
       onClickOutside={onClose}
     >
-      <motion.form className="group relative isolate w-[90vw] p-5 overflow-hidden bg-neutral-950 rounded-xl border border-neutral-800 max-w-96 sm:w-[70vw] lg:w-[50vw]"
+      <motion.form
+        className="flex w-[90vw] max-h-[90vh] min-h-0 max-w-145 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 sm:w-[80vw] lg:w-[70vw]"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.8, opacity: 0 }}
         transition={{ duration: 0.1 }}
-        onClick={(e) => e.stopPropagation()}
-        onSubmit={handleDelete}>
+        onClick={(event) => event.stopPropagation()}
+        onSubmit={handleDelete}
+      >
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-800 p-4 px-5 sm:px-6 sm:py-5">
+          <div className="flex min-w-0 items-center gap-4">
+            <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-2.5">
+              <IconTrash className="size-5 text-red-400" />
+            </div>
 
-        <div className="pointer-events-none absolute -right-12 -top-12 -z-10 size-25 rounded-full bg-linear-to-br from-red-500/15 via-rose-500/10 to-transparent blur-2xl transition duration-300 group-hover:scale-125" />
-
-        <header className="pb-4 flex items-center gap-4 lg:pb-5">
-          <div className="p-2 rounded-lg border border-red-500/30 bg-red-500/20">
-            <IconTrash className="size-6 text-red-400" />
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-red-300">Danger Zone</p>
+              <h1 className="truncate text-lg font-semibold text-white">Delete SmLink</h1>
+            </div>
           </div>
 
-          <div>
-            <h1 className="font-medium">Are you sure to delete this link?</h1>
-            <p className="text-xs text-neutral-400">{short}</p>
-          </div>
+          <button
+            type="submit"
+            className="flex shrink-0 items-center gap-2 rounded-lg bg-linear-to-b from-red-500 to-red-600/50 px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            disabled={submitting}
+          >
+            {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
+            <span className="hidden sm:inline">{submitting ? "Deleting..." : "Delete"}</span>
+          </button>
         </header>
 
-        <div className="flex justify-start text-sm">
-          <button className="py-2 px-4 flex items-center gap-2 rounded-lg disabled:opacity-30 bg-linear-to-b from-red-500 to-red-600/50"
-            type="submit"
-            disabled={submitting}>
-            {
-              submitting ?
-                <IconLoader className="size-4 animate-spin" />
-                :
-                <IconCheck className="size-4 " />
-            }
-            {
-              submitting ? "Deleting..." : "Delete"
-            }
-          </button>
-        </div>
+        <section className="min-h-0 flex-1 overflow-y-auto p-6">
+          <div className="flex flex-col gap-4">
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">DELETE LINK</h2>
+              <p className="text-sm text-neutral-500">This action permanently deletes this SmLink.</p>
+            </div>
+
+            <p className="rounded-lg border-1.5 border-red-500/30 bg-red-500/10 p-2.5 text-sm text-red-300">
+              Are you sure you want to delete <span className="font-semibold">{short}</span>?
+            </p>
+          </div>
+        </section>
       </motion.form>
     </ModalLayout>
   )

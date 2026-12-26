@@ -1,5 +1,5 @@
 import { IconAlarm, IconArrowUpRight, IconCalendarOff, IconClockCheck, IconClockExclamation, IconLink, IconShieldCheckFilled } from "@tabler/icons-react"
-import { analyticsStats, links, PreviewView, stats } from "../preview-data"
+import { analyticsStats, links, PreviewView, stats } from "../demo-data"
 
 const statIconClasses: Record<string, string> = {
   "text-green-300": "bg-green-500/15 text-green-300 ring-green-400/20",

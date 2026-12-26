@@ -5,7 +5,7 @@ import { IconCalendar, IconShieldLockFilled, IconTrashFilled, IconUserFilled } f
 import { format } from "date-fns";
 import { useState } from "react";
 import { DomainLogo } from "@/components/ui/DomainLogo";
-import { DeletePasswordModal } from "@/features/home/modals/DeletePassword";
+import { DeletePasswordModal } from "@/features/home/menu-drawer/modals/DeletePassword";
 
 
 export function ProtectedLinkCard({ data }: { data: LinkDetails }) {

@@ -3,7 +3,7 @@ import {
   IconLayoutDashboard,
   IconLink,
 } from "@tabler/icons-react"
-import type { PreviewView } from "../preview-data"
+import type { PreviewView } from "../demo-data"
 
 const sidebarItems = [
   { id: "dashboard" as const, label: "Dashboard", icon: IconLayoutDashboard },

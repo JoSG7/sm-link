@@ -121,7 +121,7 @@ export function CreateSmLinkModal({ isOpen, isAuthenticated, onClose }: CreateSm
             disabled={submitting}
           >
             {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-            <span className="hidden sm:inline">Create</span>
+            <span className="hidden sm:inline">{submitting ? "Creating..." : "Create"}</span>
           </button>
         </header>
 

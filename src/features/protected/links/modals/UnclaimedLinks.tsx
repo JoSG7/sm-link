@@ -156,7 +156,7 @@ export function UnclaimedLinksModal({ isOpen, onClose }: {
             disabled={submitting}
           >
             {submitting ? <IconLoader className="size-4 animate-spin" /> : <IconCheck className="size-4" />}
-            <span className="hidden sm:inline">Claim</span>
+            <span className="hidden sm:inline">{submitting ? "Claiming..." : "Claim"}</span>
           </button>
         </header>
 

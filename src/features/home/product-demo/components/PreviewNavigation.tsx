@@ -3,8 +3,8 @@ import {
   IconLayoutDashboard,
   IconLink,
 } from "@tabler/icons-react"
-import type { PreviewView } from "../preview-data"
-import { previewViews } from "../preview-data"
+import type { PreviewView } from "../demo-data"
+import { previewViews } from "../demo-data"
 
 interface PreviewNavigationProps {
   activeView: PreviewView
